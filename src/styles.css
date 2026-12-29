@@ -1,0 +1,316 @@
+/* Kimi Feed Shield — X-native dark/light adaptive styles */
+
+@keyframes kfsFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.kfs-collapsed-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px;
+  margin: 4px 12px;
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 0.5px solid rgba(56, 189, 248, 0.32);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+  color: #e2e8f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 13px;
+  line-height: 1.35;
+  backdrop-filter: blur(10px);
+  -webkit-font-smoothing: antialiased;
+  animation: kfsFadeIn 0.22s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.kfs-collapsed-pill:hover {
+  border-color: rgba(56, 189, 248, 0.55);
+  background: rgba(15, 23, 42, 0.96);
+}
+
+.kfs-pill-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.kfs-bolt {
+  color: #38bdf8;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.kfs-badge {
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.32);
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.kfs-reason {
+  color: #94a3b8;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+}
+
+.kfs-pill-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.kfs-btn {
+  background: rgba(255, 255, 255, 0.08);
+  color: #f1f5f9;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.kfs-btn:hover {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+
+.kfs-hidden-article {
+  display: none !important;
+}
+
+.kfs-compact-cell {
+  min-height: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+/* Blur mode */
+.kfs-blurred-article {
+  position: relative;
+}
+
+.kfs-blurred-article > * {
+  filter: blur(11px) saturate(0.4);
+  opacity: 0.45;
+  pointer-events: none;
+  user-select: none;
+  transition: filter 0.2s ease, opacity 0.2s ease;
+}
+
+.kfs-blur-banner {
+  filter: none !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+/* Floating Feed Shield HUD */
+#kfs-hud {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147483640;
+  width: 296px;
+  border-radius: 16px;
+  background: rgba(11, 15, 25, 0.92);
+  border: 0.5px solid rgba(56, 189, 248, 0.38);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 0 0.5px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(14px);
+  color: #f8fafc;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  animation: kfsFadeIn 0.24s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  transition: width 0.18s ease, opacity 0.18s ease;
+}
+
+#kfs-hud.kfs-hud-minimized {
+  width: auto;
+  border-radius: 999px;
+}
+
+.kfs-hud-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.12));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+}
+
+#kfs-hud.kfs-hud-minimized .kfs-hud-header {
+  border-bottom: none;
+  padding: 7px 13px;
+}
+
+.kfs-hud-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.01em;
+}
+
+.kfs-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.kfs-dot.paused {
+  background: #64748b;
+  box-shadow: none;
+}
+
+.kfs-hud-body {
+  padding: 10px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#kfs-hud.kfs-hud-minimized .kfs-hud-body {
+  display: none;
+}
+
+.kfs-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.kfs-stat-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 10px;
+  padding: 6px 8px;
+  text-align: center;
+}
+
+.kfs-stat-val {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.kfs-stat-val.accent {
+  color: #38bdf8;
+}
+
+.kfs-stat-lbl {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 1px;
+}
+
+.kfs-hud-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #94a3b8;
+}
+
+.kfs-hud-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.kfs-chip {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #cbd5e1;
+  border-radius: 999px;
+  padding: 3px 8px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.kfs-chip.active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.6);
+  color: #e0f2fe;
+  font-weight: 600;
+}
+
+.kfs-hud-footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.kfs-hud-footer button {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border: 0.5px solid rgba(255, 255, 255, 0.13);
+  border-radius: 8px;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.kfs-hud-footer button:hover {
+  background: rgba(56, 189, 248, 0.18);
+  border-color: rgba(56, 189, 248, 0.45);
+}
+
+.kfs-btn.kfs-btn-active,
+.kfs-hud-footer button.kfs-btn-active {
+  background: rgba(56, 189, 248, 0.22);
+  border-color: rgba(56, 189, 248, 0.65);
+  color: #e0f2fe;
+  box-shadow: inset 0 0 0 0.5px rgba(56, 189, 248, 0.2);
+}
+
+.kfs-btn.kfs-btn-active:hover,
+.kfs-hud-footer button.kfs-btn-active:hover {
+  background: rgba(56, 189, 248, 0.3);
+  border-color: rgba(125, 211, 252, 0.8);
+}
+
+/* Zero-Flash Scanning Veil (prevents unfiltered posts from flashing while first viewport batch runs) */
+article.kfs-scanning-veil {
+  filter: blur(8px) saturate(0.4) !important;
+  opacity: 0.16 !important;
+  pointer-events: none !important;
+  transition: filter 0.18s ease, opacity 0.18s ease !important;
+}
